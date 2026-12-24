@@ -30,7 +30,7 @@ def clean(df):
     # "61 years 04 months" -> 736 months
     years = df["remaining_lease"].str.extract(r"(\d+)\s*year")[0].astype(float)
     months = df["remaining_lease"].str.extract(r"(\d+)\s*month")[0].astype(float).fillna(0)
-    df["remaining_lease_months"] = (years * 12 + months).astype(int)
+    df["remaining_lease_months"] = (years * 10 + months).astype(int)
 
     # Tidy text
     df["town"] = df["town"].str.strip().str.upper()
