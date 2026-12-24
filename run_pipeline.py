@@ -31,8 +31,8 @@ def main():
         except Exception: 
             log.exception("failed at %s, stopping pipeline", name) 
             raise SystemExit(1) 
-        log.ifno("Done %s in %.1fs", name, time.time() - t) 
+        log.info("Done %s in %.1fs", name, time.time() - t) 
     log.info("Pipeline finished in %.1fs", time.time() - start) 
 
-if __main__ == "__main__": 
+if __name__ == "__main__": 
     main()

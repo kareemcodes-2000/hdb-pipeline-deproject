@@ -1,0 +1,41 @@
+services:
+  db:
+    image: postgis/postgis:17-3.5
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: hdb 
+    ports: 
+      - "5433:5432"
+    volumes: 
+      - pgdata:/var/lib/postgresql/data
+    healthcheck: 
+      test: ["CMD-SHELL", "pg_isready -U postgres"] 
+      interval: 5s
+      retries: 10 
+
+  api: 
+    build: .
+    environment: 
+      DATABASE_URL: postgresql+psycopg2://postgres:postgres@db:5432/hdb
+    ports: 
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  pipeline:
+    build: .
+    command: python run_pipeline.py
+    environment:
+      DATABASE_URL: postgresql+psycopg2://postgres:postgres@db:5432/hdb
+      ONEMAP_TOKEN: ${ONEMAP_TOKEN}
+    volumes:
+      - ./data:/app/data
+    depends_on: 
+      db:
+        condition: service_healthy
+    profiles: ["manual"] 
+
+volumes:
+  pgdata: 
