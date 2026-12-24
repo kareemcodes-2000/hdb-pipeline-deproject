@@ -60,3 +60,12 @@ def test_validate_rejects_silly_price():
     df = clean(make_raw(resale_price="10"))
     with pytest.raises(AssertionError):
         validate(df)
+
+def test_month_real_date(): 
+    df = clean(make_raw())
+    assert df.loc[0, "month"].year == 2024
+
+def test_validate_small_area(): 
+    df = clean(make_raw(floor_area_sqm = "10")) 
+    with pytest.raises(AssertionError, match = "Floor area"): 
+        validate(df) 
