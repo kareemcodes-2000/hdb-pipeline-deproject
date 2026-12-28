@@ -13,7 +13,13 @@ TEST_TOWN = ["BISHAN", "WOODLANDS", "TAMPINES"]
 
 def get_token():
     load_dotenv()
-    return os.environ["ONEMAP_TOKEN"]
+    resp = requests.post(
+        "https://www.onemap.gov.sg/api/auth/post/getToken",
+        json = {"email": os.environ["ONEMAP_EMAIL"], "password": os.environ["ONEMAP_PASSWORD"]},
+        timeout = 30, 
+    )
+    resp.raise_for_status()
+    return resp.json()["access_token"]
 
 
 def search(query, token):

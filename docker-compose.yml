@@ -14,6 +14,25 @@ services:
       interval: 5s
       retries: 10 
 
+  airflow: 
+    build:
+      context: .
+      dockerfile: Dockerfile.airflow
+    command: standalone
+    environment: 
+      DATABASE_URL: postgresql+psycopg2://postgres:postgres@db:5432/hdb
+      ONEMAP_EMAIL: ${ONEMAP_EMAIL}
+      ONEMAP_PASSWORD: ${ONEMAP_PASSWORD}
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+    ports:
+    - "8080:8080"
+    volumes: 
+    - ./dags:/opt/airflow/dags
+    - .:/opt/project
+    depends_on:
+      db:
+        condition: service_healthy
+
   api: 
     build: .
     environment: 
@@ -29,7 +48,8 @@ services:
     command: python run_pipeline.py
     environment:
       DATABASE_URL: postgresql+psycopg2://postgres:postgres@db:5432/hdb
-      ONEMAP_TOKEN: ${ONEMAP_TOKEN}
+      ONEMAP_EMAIL: ${ONEMAP_EMAIL}
+      ONEMAP_PASSWORD: ${ONEMAP_PASSWORD}
     volumes:
       - ./data:/app/data
     depends_on: 
