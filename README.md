@@ -1,6 +1,6 @@
 # HDB Resale Data Pipeline
 
-![tests](PASTE-YOUR-BADGE-URL-HERE)
+![tests]([PASTE-YOUR-BADGE-URL-HERE](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSAbOCVT5vvGP3J-VtjNDqJRiLIFs67fwtBf-UjRo1JIPD4WWT4FebM3JE&s=10))
 
 End-to-end data pipeline for ~245k Singapore HDB resale transactions:
 ingestion, cleaning, a PostgreSQL star schema, analytics marts,
